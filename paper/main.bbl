@@ -1,0 +1,28 @@
+\begin{thebibliography}{1}
+
+\bibitem{brouwer2026srg}
+Andries~E. Brouwer.
+\newblock Parameters of strongly regular graphs.
+\newblock Online table, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, 2026.
+
+\bibitem{gritsenko2021srg65}
+Oleg Gritsenko.
+\newblock On strongly regular graphs with parameters {$(65, 32, 15, 16)$}.
+\newblock arXiv:2102.05432, 2021.
+
+\bibitem{mathon1978symmetric}
+Rudolf Mathon.
+\newblock Symmetric conference matrices of order {$pq^2 + 1$}.
+\newblock {\em Canadian Journal of Mathematics}, 30(2):321--331, 1978.
+
+\bibitem{vanlint1966equilateral}
+Jacobus~H. van Lint and Johan~J. Seidel.
+\newblock Equilateral point sets in elliptic geometry.
+\newblock {\em Indagationes Mathematicae}, 28:335--348, 1966.
+
+\bibitem{verma2026c86}
+Harshit Verma.
+\newblock A symmetric conference matrix of order 86.
+\newblock arXiv:2610.08893, 2026.
+
+\end{thebibliography}

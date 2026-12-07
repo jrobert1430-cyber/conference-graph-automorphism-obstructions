@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact Prime- and Composite-Automorphism Obstructions for the Six Smallest Open Conference Graph Orders},
+  pdfauthor={Josh Roberts}
+}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\cpath}[1]{{\normalfont\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Exact Prime- and Composite-Automorphism Obstructions for the Six Smallest Open Conference Graph Orders}}
+\author{Josh Roberts}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Following the constructions of conference graphs of orders $v = 65$ (Gritsenko, 2021), $v = 85$ (Verma, October 2026, \code{arXiv:2610.08893}), and $v \in \{117, 153, 185\}$ (October 2026), the smallest open conference graph order is $v = 145$ ($\mathrm{srg}(145, 72, 35, 36)$, equivalently a symmetric conference matrix $C_{146}$), followed by $v \in \{205, 221, 245, 261, 265\}$. Combining five exact spectral, cyclotomic, and modular criteria for prime-order automorphisms of symmetric conference matrices---including a small-$f$ fixed-submatrix conference criterion forcing $f \equiv 2 \pmod 4$ and $4 \mid w$---we classify all admissible prime-order automorphisms across all six smallest open orders $v \le 265$. For $\mathrm{srg}(145, 72, 35, 36)$, all $30$ primes $11 \le p \le 145$ are eliminated, leaving only $p \in \{2, 3, 5, 7\}$, with $p = 7$ forced uniquely to orbit profile $(f_C, w) = (6, 20)$ and $C_{\mathrm{Fix}} \cong C_6$; for symmetric $C_{146}$, only $p \in \{2, 3, 5, 7, 73\}$ survive. We further eliminate every automorphism of order $35$, $49$ (both $C_{49}$ and $C_7^2$, so $7^2 \nmid |\Aut(C_{146})|$), $25$, and $73q$ ($q \ge 3$ odd prime), rule out $\F_8 \rtimes C_7$ on $2 + 18 \times 8$ and fixed blocks for $\F_9 \rtimes C_8$ on $2 + 16 \times 9$, and prove via exact \code{int64} meet-in-the-middle ($43{,}758^2$ pairs at $d=4$ and $792 \times 2{,}704{,}156$ pairs at $d=3$) that $|N_{\Aut(C_{146})}(C_{73})|$ divides $146$.
+
+\medskip
+\noindent\textbf{MSC 2020:} 05E30 (Primary); 05B20, 05C25 (Secondary).\\
+\noindent\textbf{Keywords:} conference graphs, strongly regular graphs, symmetric conference matrices, automorphism obstructions, regular two-graphs.
+\end{abstract}
+
+\section{Introduction and Open Frontier}
+
+A \emph{conference graph} of order $v$ is a strongly regular graph $\mathrm{srg}(v, (v-1)/2, (v-5)/4, (v-1)/4)$, which exists if and only if there exists a symmetric conference matrix $C$ of order $n = v + 1$ ($C^T = C$, $C_{ii} = 0$, $C_{ij} \in \{\pm 1\}$ for $i \neq j$, $C^2 = v I_n$)~\cite{vanlint1966equilateral}. Necessary arithmetic conditions are $v \equiv 1 \pmod 4$ and $v = a^2 + b^2$ for integers $a, b$.
+
+Following classical constructions (e.g.\ Mathon~\cite{mathon1978symmetric} for $v = 45$), Gritsenko's~\cite{gritsenko2021srg65} construction at $v = 65$, Verma's~\cite{verma2026c86} construction of $C_{86}$ ($v = 85$, independently re-verified in exact integer arithmetic in \cpath{verify.py}), and the October~2026 constructions at $v \in \{117, 153, 185\}$ recorded in Brouwer's live table~\cite{brouwer2026srg}, the six smallest open conference graph orders are
+\[
+v \;\in\; \{145,\; 205,\; 221,\; 245,\; 261,\; 265\} \qquad (n = v + 1 \in \{146, 206, 222, 246, 262, 266\}).
+\]
+In this note we establish exact prime-order, composite-order, and normalizer obstructions across these six orders, pinpointing the narrow set of symmetry groups that remain viable for $C_{146}$ and its neighbors.
+
+\section{Five Exact Prime-Automorphism Obstruction Criteria}
+
+Let $C$ be a symmetric conference matrix of order $n = v + 1$, and let $\sigma \in \Aut(C)$ have prime order $p$ with $f$ fixed coordinates and $w = (n - f)/p \ge 1$ orbits of length $p$. (Every odd-prime automorphism of the associated regular two-graph lifts to a switching-conjugate unsigned permutation automorphism of $C$ of order $p$; every automorphism of $\mathrm{srg}(v)$ fixes the border coordinate $\infty$, so $f \ge 1$.)
+
+In the orbit basis, the symmetrized quotient matrix $Q = \bigl(\begin{smallmatrix} C_{\mathrm{Fix}} & \sqrt{p}\, M \\ \sqrt{p}\, M^T & R \end{smallmatrix}\bigr)$ satisfies $Q^2 = v I_{f+w}$, where $C_{\mathrm{Fix}}$ is $f \times f$ symmetric $(0, \pm 1)$, $M$ is $f \times w$ $(\pm 1)$, and $R$ is $w \times w$ symmetric ($R_{jj} \equiv p - 1 \pmod 2$, $R_{jk} \equiv p \pmod 2$ for $j \neq k$). On the $\zeta_p$-eigenspace $E_{\zeta_p}$ of $\sigma$ ($\dim = w$), $P(\zeta_p) := C|_{E_{\zeta_p}}$ is Hermitian over $\Q(\zeta_p)$ with $P(\zeta_p)^2 = v I_w$.
+
+\begin{proposition}[Exact Criteria C1--C5]
+\label{prop:criteria}
+For every prime-order automorphism $\sigma \in \Aut(C)$ with profile $(f, w)$:
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=2.4em,itemsep=2pt]
+  \item \emph{Cyclotomic even-$w$ criterion:} If $p$ is odd and $\sqrt{v} \notin \Q(\zeta_p)$ (i.e.\ $v$ is non-square and not of the form $p m^2$ with $p \equiv 1 \pmod 4$), then $\tr(P(\zeta_p)) \in \Q(\zeta_p)$ forces equal $\pm\sqrt{v}$ multiplicities, so $w$ is even.
+  \item \emph{Fixed-submatrix trace bound:} Since $\operatorname{rank}(v I_f - C_{\mathrm{Fix}}^2) \le w$, when $v$ is non-square the Galois-paired eigenvalues $\pm\sqrt{v}$ of $C_{\mathrm{Fix}}$ force $2\lceil \max(0, f-w)/2 \rceil v \le \tr(C_{\mathrm{Fix}}^2) = f(f-1)$.
+  \item \emph{Orbit-sum trace parity bound:} $R^2 + p M^T M = v I_w$ yields $\tr(R^2) = (v - pf)w$. For odd $p$, $|R_{jk}| \ge 1$ ($j \neq k$) gives $pf + w \le v + 1 = n$; for $p = 2$, $|R_{jj}| \ge 1$ gives $2f \le v - 1$.
+  \item \emph{Mod-$p$ quadratic non-residue parity:} If $p$ is odd, $p \nmid v$, and the Legendre symbol $(v \mid p) = -1$, then $C_{\mathrm{Fix}}^2 \equiv v I_f \pmod p$ forces $f$ to be even.
+  \item \emph{Small-$f$ fixed-submatrix conference criterion:} If $p$ is odd, $f \ge 3$, and either ($f$ is even and $f \le 2p$) or ($f$ is odd and $f \le p + 1$), then every off-diagonal entry of $C_{\mathrm{Fix}}^2$ lies in $[-(f-2), f-2]$, has parity $f - 2$, and is divisible by $p$, forcing it to be $0$. Hence $C_{\mathrm{Fix}}^2 = (f-1)I_f$ (so $f \equiv 2 \pmod 4$ and $f - 1$ is a sum of two squares) and $M M^T = w I_f$ (so $f \ge 3$ mutually orthogonal $\pm 1$ rows force $4 \mid w$).
+\end{enumerate}
+\end{proposition}
+
+\section{Classification Across \texorpdfstring{$v \le 265$}{v <= 265} and Composite Obstructions for \texorpdfstring{$C_{146}$}{C\_146}}
+
+\begin{theorem}[Prime-Automorphism Classification for Open Orders $v \le 265$]
+\label{thm:primes}
+Applying Criteria~(C1)--(C5) (verified exhaustively in \cpath{verify.py}) restricts the possible prime divisors of $|\Aut(C_{v+1})|$ and $|\Aut(\mathrm{srg}(v))|$ for the six smallest open orders to Table~\ref{tab:primes}. In particular, every prime $11 \le p \le 145$ is impossible for $\mathrm{srg}(145, 72, 35, 36)$, leaving only $p \in \{2, 3, 5, 7\}$ (and $p \in \{2, 3, 5, 7, 73\}$ for $C_{146}$), with $p = 7$ forced uniquely to $(f_C, w) = (6, 20)$ and $C_{\mathrm{Fix}} \cong C_6$, $M M^T = 20 I_6$, and $p = 73$ forced uniquely to $(f_C, w) = (0, 2)$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Surviving prime automorphism orders across the six smallest open conference graph orders (exact verification in \cpath{verify.py}).}
+\label{tab:primes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{r l l >{\raggedright\arraybackslash}X}
+\toprule
+$v$ ($C_n$) & Surviving $C_n$ primes & Surviving $\mathrm{srg}(v)$ primes & Notable Eliminations via (C1)--(C5) \\
+\midrule
+$\mathbf{145}$ ($C_{146}$) & $\{2, 3, 5, 7, 73\}$ & $\{2, 3, 5, 7\}$ & All $30$ primes $11 \le p \le 71$ (incl.\ $29$); $p=7$ forced to $(6, 20)$ with $C_{\mathrm{Fix}} \cong C_6$; $p=5$ to $(6, 28)$ or $(16, 26)$. \\
+$205$ ($C_{206}$) & $\{2, 3, 5, 7, 17, 103\}$ & $\{2, 3, 5, 7, 17\}$ & $p = 11$ killed by (C5) ($f = 8 \not\equiv 2 \pmod 4$); all $19 \le p \le 101$ killed. \\
+$221$ ($C_{222}$) & $\{2, 3, 5, 7, 11, 13, 37\}$ & $\{2, 3, 5, 7, 11, 13\}$ & $p = 7, (12, 30)$ killed by (C5); $p = 13$ forced to $(14, 16)$ with $C_{\mathrm{Fix}} \cong C_{14}$. \\
+$245$ ($C_{246}$) & $\{2, 3, 5, 7, 41, 61\}$ & $\{2, 3, 5, 7, 61\}$ & $p = 11, 13, 17$ all killed by (C5) ($f = 4, 12, 8$); $p = 7, (8, 34)$ killed by (C5). \\
+$261$ ($C_{262}$) & $\{2, 3, 5, 7, 13, 29, 131\}$ & $\{2, 3, 5, 7, 13, 29\}$ & $p = 11$ ($f = 20$) and $p = 43$ ($f = 4$) killed by (C5). \\
+$265$ ($C_{266}$) & $\{2, 3, 5, 7, 11, 13, 19\}$ & $\{2, 3, 5, 7, 11, 13\}$ & All $23 \le p \le 265$ killed; $p = 13$ forced to $(6, 20)$ with $C_{\mathrm{Fix}} \cong C_6$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Composite-Order Obstructions for $C_{146}$ and $\mathrm{srg}(145, 72, 35, 36)$]
+\label{thm:composite}
+No symmetric conference matrix $C_{146}$ admits an automorphism group containing $C_{35}$, $C_{49}$, $C_7 \times C_7$ (so $7^2 \nmid |\Aut(C_{146})|$), $C_{25}$, or $C_{73q}$ for any odd prime $q \ge 3$.
+\end{theorem}
+
+\begin{proof}
+\emph{Order $35$:} Write $\tau = \sigma^5$ (order $7$) and $\rho = \sigma^7$ (order $5$). By Theorem~\ref{thm:primes}, $|F_\tau| = 6$, $C_{\mathrm{Fix}(\tau)} \cong C_6$, and $M M^T = 20 I_6$, so $\operatorname{rank}(M) = 6$. Since $\rho$ commutes with $\tau$, it fixes $f_0 \in \{1, 6\}$ points of $F_\tau$ and $k_0 \in \{0, 5, 10, 15, 20\}$ of the $20$ $\tau$-orbits, giving $f(\rho) = f_0 + 7k_0 \in \{6, 16\}$. No $k_0$ satisfies $1 + 7k_0 \in \{6, 16\}$, while $f_0 = 6$ forces $k_0 = 0$, so $\rho$ partitions the $20$ columns of $M$ into four $5$-cycles while fixing all $6$ rows, forcing $\operatorname{rank}(M) \le 4 < 6$, contradiction.
+
+\emph{Order $49$:} For $C_{49}$ ($\tau = \rho^7$), $\rho$ would permute the $20$ $\tau$-orbits in $7$-cycles, impossible since $7 \nmid 20$. For $C_7 \times C_7$, $\rho$ fixes all $6$ points of $F_\tau$ and $k_0 \equiv 20 \equiv 6 \pmod 7$ of the $\tau$-orbits, forcing $f(\rho) = 6 + 7k_0 \ge 48 \neq 6$.
+
+\emph{Order $25$:} For $\tau = \rho^5$, $w(\tau) \in \{26, 28\}$ is not divisible by $5$, preventing $5$-cycles on the $\tau$-orbits.
+
+\emph{Order $73q$ ($q \ge 3$):} Since $\tau$ (order $73$) has $(f, w) = (0, 2)$, a commuting odd-prime element fixes both $73$-orbits and commutes with translation, forcing it to act trivially.
+\end{proof}
+
+\begin{theorem}[Structure and Exact Normalizer Bound for $C_{73}$ on $C_{146}$]
+\label{thm:c73}
+Let $C$ be a $C_{73}$-invariant symmetric conference matrix of order $146$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $C = \bigl(\begin{smallmatrix} A & B \\ B^T & -A \end{smallmatrix}\bigr)$ for a symmetric zero-diagonal $73 \times 73$ circulant $A$ and a $\pm 1$ circulant $B$ ($D = -A$ is forced because $\sqrt{145} \notin \Q(\zeta_{73})$ implies $\hat{B}(k) \neq 0$ for all $k$).
+  \item No element of $N_{\Aut(C)}(C_{73})$ swaps the two $73$-orbits: an orbit swap with multiplier $g \in (\Z/73\Z)^\times$ forces $A(gx) = -A(x)$, hence row sum $a = \sum_{x=1}^{72} A(x) = 0$ and $b^2 = 145$, impossible.
+  \item No multiplier subgroup $H \le (\Z/73\Z)^\times$ of order $|H| \ge 3$ preserves $C$: exhaustive exact \code{int64} meet-in-the-middle over the unique subgroups of order $4$ ($(a,b) = (8,9), b_0 = 1$: $43{,}758 \times 43{,}758$ pairs) and order $3$ ($(a,b) = (12,1), b_0 = 1$: $792 \times 2{,}704{,}156$ pairs) finds zero solutions. Consequently, $|N_{\Aut(C)}(C_{73})|$ divides $2 \cdot 73 = 146$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Additional Block-Circulant Exclusions]
+The script \cpath{verify.py} also checks three auxiliary exact obstructions: (i)~two-circulant $2 \times 23$ ($C_{46}$) is ruled out cyclotomically since $\operatorname{ord}_{23}(3) = 11$ is odd and $3 \equiv 3 \pmod 4$; (ii)~$\F_8 \rtimes C_7$ on $C_{146} = 2 + 18 \times 8$ is impossible ($18 \equiv 4 \pmod 7$ forces $\ge 4$ fixed blocks, yielding $(R^2)_{ii} \ge 49 + 3 \cdot 36 = 157 > 129$); and (iii)~$\F_9 \rtimes C_8$ on $C_{146} = 2 + 16 \times 9$ cannot fix any block ($8$ fixed blocks give $(R^2)_{ii} \ge 407 > 127$), leaving only two $8$-cycles.
+\end{remark}
+
+\section{Explicit Boundaries, Reproducibility, and AI-Assistance Disclosure}
+
+\paragraph{Explicit Boundary.}
+These theorems narrow the admissible symmetry groups of $C_{146}$ and the next five open conference graph orders; they do \emph{not} settle the existence or non-existence of $\mathrm{srg}(145, 72, 35, 36)$ ($C_{146}$). Natural surviving candidates for constructive search include $6 + 20 \times 7$ with $C_{\mathrm{Fix}} \cong C_6$ and $C_7 \rtimes C_3$, unconstrained (or $|H| = 2$) $2 \times 73$, and $2 + 16 \times 9$ over $\F_9 \rtimes C_8$ with two $8$-cycles.
+
+\paragraph{Reproducibility.}
+The standalone exact verification script and receipt are publicly archived at \url{https://github.com/jrobert1430-cyber/conference-graph-automorphism-obstructions}. Running \code{python3 verify.py} (Python~3 + SymPy + NumPy \code{int64}, runtime $\approx 14$\,s, zero floating-point arithmetic) independently re-verifies Verma's $C_{86}$, Theorem~\ref{thm:primes} across all six open orders $v \le 265$, Theorems~\ref{thm:composite} and~\ref{thm:c73} (including both exhaustive $2 \times 73$ meet-in-the-middle checks), and the block-circulant exclusions.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this research note and verification suite, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with literature cross-checking, proof structuring, and exact-integer verification scripting. Every algebraic proof, prime classification, and exhaustive \code{int64} search reported in this paper is deterministically verified by \cpath{verify.py}; no LLM or external service is required to verify any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Exact Prime- and Composite-Automorphism Obstructions for the Six Smallest Open Conference Graph Orders"
+message: "If you use this manuscript or exact-integer verification suite, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - given-names: Josh
+    family-names: Roberts
+repository-code: "https://github.com/jrobert1430-cyber/conference-graph-automorphism-obstructions"
+keywords:
+  - "conference graphs"
+  - "strongly regular graphs"
+  - "symmetric conference matrices"
+  - "srg(145, 72, 35, 36)"
+  - "automorphism group obstructions"
+abstract: "Exact prime-order, composite-order, and normalizer automorphism obstructions for the six smallest open conference graph orders v in {145, 205, 221, 245, 261, 265}, including elimination of all 30 primes 11 <= p <= 145 on srg(145, 72, 35, 36), non-existence of C_35, C_49, C_7^2, C_25, and C_73q on C_146, and exact int64 meet-in-the-middle proof that |N(C_73)| divides 146."

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jrobert1430-cyber/conference-graph-automorphism-obstructions",
+  "status": "PASS",
+  "verified_utc": "2026-12-07T23:09:40Z",
+  "checks": {
+    "verma_c86_reverification": "PASS (exact integer C_86^2 = 85 I_86)",
+    "prime_classification_v_le_265": {
+      "145": {"C": [2, 3, 5, 7, 73], "G": [2, 3, 5, 7]},
+      "205": {"C": [2, 3, 5, 7, 17, 103], "G": [2, 3, 5, 7, 17]},
+      "221": {"C": [2, 3, 5, 7, 11, 13, 37], "G": [2, 3, 5, 7, 11, 13]},
+      "245": {"C": [2, 3, 5, 7, 41, 61], "G": [2, 3, 5, 7, 61]},
+      "261": {"C": [2, 3, 5, 7, 13, 29, 131], "G": [2, 3, 5, 7, 13, 29]},
+      "265": {"C": [2, 3, 5, 7, 11, 13, 19], "G": [2, 3, 5, 7, 11, 13]}
+    },
+    "composite_exclusions_c146": "PASS (C_35, C_49, C_7^2, C_25, C_73q eliminated)",
+    "c73_normalizer_int64_mitm": {
+      "d4_pairs_checked": "43758 x 43758",
+      "d4_solutions": 0,
+      "d3_pairs_checked": "792 x 2704156",
+      "d3_solutions": 0
+    },
+    "block_circulant_exclusions": "PASS (F_8 x| C_7, F_9 x| C_8 fixed blocks, 2x23 cyclotomic)"
+  }
+}
